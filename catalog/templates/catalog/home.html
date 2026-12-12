@@ -1,0 +1,34 @@
+{% extends "catalog/base.html" %}
+{% block title %}Магазин бумаги{% endblock %}
+{% block content %}
+  <section class="intro rounded-4 p-4 p-md-5 mb-5">
+    <p class="text-uppercase small fw-semibold">Магазин бумаги</p>
+    <h1 class="display-5 fw-semibold">Всё начинается с листа</h1>
+    <p class="lead mb-0">Блокноты, альбомы и бумага для писем.</p>
+  </section>
+  <h2 class="h4 mb-3">На полке</h2>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+      <article class="card h-100 rounded-4 p-4">
+        <h3 class="h5">Блокнот «Утро»</h3>
+        <p>96 страниц в точку. Формат А5 для заметок и планов.</p>
+        <strong class="mt-auto">490 ₽</strong>
+      </article>
+    </div>
+    <div class="col">
+      <article class="card h-100 rounded-4 p-4">
+        <h3 class="h5">Альбом «Берег»</h3>
+        <p>24 листа плотной бумаги для акварели. Формат А4.</p>
+        <strong class="mt-auto">760 ₽</strong>
+      </article>
+    </div>
+    <div class="col">
+      <article class="card h-100 rounded-4 p-4">
+        <h3 class="h5">Набор «Почта»</h3>
+        <p>Десять кремовых листов с конвертами в тон.</p>
+        <strong class="mt-auto">340 ₽</strong>
+      </article>
+    </div>
+  </div>
+  <p class="mt-4">Хотите заказать товар? <a class="link-success" href="{% url 'catalog:contacts' %}">Напишите нам</a>.</p>
+{% endblock %}
