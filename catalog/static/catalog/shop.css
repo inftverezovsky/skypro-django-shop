@@ -1,0 +1,15 @@
+body {
+    background: #f9f8f2;
+    color: #183c33;
+}
+
+.intro {
+    background: #164c40;
+    color: #fff9e8;
+}
+
+.card {
+    border-color: #d7ddcb;
+    border-top: 5px solid #e6ad58;
+    color: inherit;
+}
