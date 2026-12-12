@@ -3,9 +3,12 @@ from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
 from .forms import FeedbackForm
+from .models import Contact, Product
 
 
 def home(request):
+    for product in Product.objects.order_by("-created_at", "-pk")[:5]:
+        print(product)
     return render(request, "catalog/home.html")
 
 
@@ -21,4 +24,5 @@ def contacts(request):
         )
         messages.success(request, "Спасибо! Сообщение отправлено.")
         return redirect("catalog:contacts")
-    return render(request, "catalog/contacts.html", {"form": form})
+    context = {"form": form, "contacts": Contact.objects.all()}
+    return render(request, "catalog/contacts.html", context)

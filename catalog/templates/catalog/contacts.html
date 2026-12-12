@@ -5,10 +5,15 @@
     <div class="col-lg-5">
       <h1>Контакты</h1>
       <p>Подскажем, какую бумагу выбрать, и поможем собрать заказ.</p>
-      <address>
-        <a class="link-success" href="mailto:shop@example.com">shop@example.com</a><br>
-        По будням с 10:00 до 19:00 (мск)
-      </address>
+      {% for contact in contacts %}
+        <address>
+          {% if contact.address %}{{ contact.address }}<br>{% endif %}
+          {% if contact.phone %}{{ contact.phone }}<br>{% endif %}
+          <a class="link-success" href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+        </address>
+      {% empty %}
+        <p>Свяжитесь с нами через форму.</p>
+      {% endfor %}
     </div>
     <section class="col-lg-7">
       <div class="card rounded-4 p-4">

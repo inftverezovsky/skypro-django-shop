@@ -5,6 +5,8 @@ venv/
 env/
 .env
 .env.*
+!.env.example
+media/
 __pycache__/
 *.py[cod]
 *.sqlite
