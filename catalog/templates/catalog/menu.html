@@ -1,0 +1,6 @@
+<nav class="container d-flex flex-wrap gap-3 align-items-center py-3" aria-label="Главное меню">
+  <a class="fs-4 fw-bold link-success text-decoration-none me-auto" href="{% url 'catalog:home' %}">Листок</a>
+  <a class="link-success" href="{% url 'catalog:home' %}">Витрина</a>
+  <a class="link-success" href="{% url 'catalog:contacts' %}">Контакты</a>
+  <a class="btn btn-success rounded-pill px-3" href="{% url 'catalog:product_create' %}">Добавить товар</a>
+</nav>

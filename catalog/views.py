@@ -1,15 +1,34 @@
 from django.contrib import messages
 from django.core.mail import send_mail
-from django.shortcuts import redirect, render
+from django.core.paginator import Paginator
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import FeedbackForm
+from .forms import FeedbackForm, ProductForm
 from .models import Contact, Product
 
 
 def home(request):
-    for product in Product.objects.order_by("-created_at", "-pk")[:5]:
+    products = Product.objects.all().order_by("-created_at", "-pk")
+    for product in products[:5]:
         print(product)
-    return render(request, "catalog/home.html")
+    page = Paginator(products, 3).get_page(request.GET.get("page"))
+    return render(request, "catalog/home.html", {"page_obj": page})
+
+
+def product_detail(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    return render(request, "catalog/product_detail.html", {"product": product})
+
+
+def product_create(request):
+    if request.method == "POST":
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            product = form.save()
+            return redirect("catalog:product_detail", pk=product.pk)
+    else:
+        form = ProductForm()
+    return render(request, "catalog/product_form.html", {"form": form})
 
 
 def contacts(request):

@@ -7,28 +7,32 @@
     <p class="lead mb-0">Блокноты, альбомы и бумага для писем.</p>
   </section>
   <h2 class="h4 mb-3">На полке</h2>
-  <div class="row row-cols-1 row-cols-md-3 g-4">
-    <div class="col">
-      <article class="card h-100 rounded-4 p-4">
-        <h3 class="h5">Блокнот «Утро»</h3>
-        <p>96 страниц в точку. Формат А5 для заметок и планов.</p>
-        <strong class="mt-auto">490 ₽</strong>
-      </article>
-    </div>
-    <div class="col">
-      <article class="card h-100 rounded-4 p-4">
-        <h3 class="h5">Альбом «Берег»</h3>
-        <p>24 листа плотной бумаги для акварели. Формат А4.</p>
-        <strong class="mt-auto">760 ₽</strong>
-      </article>
-    </div>
-    <div class="col">
-      <article class="card h-100 rounded-4 p-4">
-        <h3 class="h5">Набор «Почта»</h3>
-        <p>Десять кремовых листов с конвертами в тон.</p>
-        <strong class="mt-auto">340 ₽</strong>
-      </article>
-    </div>
+  <div class="shelf row row-cols-1 row-cols-md-3 g-4">
+    {% for product in page_obj %}
+      <div class="col">
+        <article class="card h-100 rounded-4 p-3">
+          {% include "catalog/product_image.html" %}
+          <h3 class="h5 mt-3">
+            <a class="stretched-link link-success" href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a>
+          </h3>
+          <p>{{ product.description|truncatechars:100 }}</p>
+          <strong class="mt-auto">{{ product.price }} ₽</strong>
+        </article>
+      </div>
+    {% empty %}
+      <p>Пока нет товаров.</p>
+    {% endfor %}
   </div>
+  {% if page_obj.has_other_pages %}
+    <nav class="d-flex flex-wrap gap-3 justify-content-center align-items-center mt-4" aria-label="Страницы витрины">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-outline-success" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+      {% endif %}
+      <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="btn btn-outline-success" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+      {% endif %}
+    </nav>
+  {% endif %}
   <p class="mt-4">Хотите заказать товар? <a class="link-success" href="{% url 'catalog:contacts' %}">Напишите нам</a>.</p>
 {% endblock %}
