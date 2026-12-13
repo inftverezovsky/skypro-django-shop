@@ -1,0 +1,38 @@
+{% extends "catalog/base.html" %}
+{% block title %}Магазин бумаги{% endblock %}
+{% block content %}
+  <section class="intro rounded-4 p-4 p-md-5 mb-5">
+    <p class="text-uppercase small fw-semibold">Магазин бумаги</p>
+    <h1 class="display-5 fw-semibold">Всё начинается с листа</h1>
+    <p class="lead mb-0">Блокноты, альбомы и бумага для писем.</p>
+  </section>
+  <h2 class="h4 mb-3">На полке</h2>
+  <div class="shelf row row-cols-1 row-cols-md-3 g-4">
+    {% for product in page_obj %}
+      <div class="col">
+        <article class="card h-100 rounded-4 p-3">
+          {% include "catalog/product_image.html" %}
+          <h3 class="h5 mt-3">
+            <a class="stretched-link link-success" href="{% url 'catalog:product_detail' product.pk %}">{{ product.name }}</a>
+          </h3>
+          <p>{{ product.description|truncatechars:100 }}</p>
+          <strong class="mt-auto">{{ product.price }} ₽</strong>
+        </article>
+      </div>
+    {% empty %}
+      <p>Пока нет товаров.</p>
+    {% endfor %}
+  </div>
+  {% if page_obj.has_other_pages %}
+    <nav class="d-flex flex-wrap gap-3 justify-content-center align-items-center mt-4" aria-label="Страницы витрины">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-outline-success" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+      {% endif %}
+      <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="btn btn-outline-success" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+  <p class="mt-4">Хотите заказать товар? <a class="link-success" href="{% url 'catalog:contacts' %}">Напишите нам</a>.</p>
+{% endblock %}

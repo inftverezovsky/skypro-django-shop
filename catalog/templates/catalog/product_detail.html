@@ -1,0 +1,22 @@
+{% extends "catalog/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+  <a class="link-success" href="{% url 'catalog:home' %}">← На витрину</a>
+  <article class="card rounded-4 p-4 mt-3">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-5">
+        {% include "catalog/product_image.html" %}
+      </div>
+      <div class="col-md-7">
+        <p class="text-secondary mb-1">{{ product.category }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="fs-4 fw-semibold">{{ product.price }} ₽</p>
+        <p>{{ product.description|linebreaksbr }}</p>
+        <p class="small text-secondary mb-0">
+          Добавлен: {{ product.created_at|date:"d.m.Y H:i" }}<br>
+          Обновлён: {{ product.updated_at|date:"d.m.Y H:i" }}
+        </p>
+      </div>
+    </div>
+  </article>
+{% endblock %}

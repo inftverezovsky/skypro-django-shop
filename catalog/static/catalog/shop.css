@@ -1,0 +1,35 @@
+body {
+    background: #f9f8f2;
+    color: #183c33;
+}
+
+.intro {
+    background: #164c40;
+    color: #fff9e8;
+}
+
+.card {
+    border-color: #d7ddcb;
+    border-top: 5px solid #e6ad58;
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+.product-image {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: contain;
+    background: #e6eee3;
+}
+
+.shelf .product-image {
+    height: 11rem;
+}
+
+.shelf > :nth-child(3n+2) img {
+    background: #f7e9d8;
+}
+
+.shelf > :nth-child(3n) img {
+    background: #e4ecf1;
+}

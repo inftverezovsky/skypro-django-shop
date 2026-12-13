@@ -1,0 +1,6 @@
+{% load static %}
+{% if product.image %}
+  <img class="product-image rounded-3" src="{{ product.image.url }}" alt="{{ product.name }}">
+{% else %}
+  <img class="product-image rounded-3" src="{% static 'catalog/paper.svg' %}" alt="Нет фотографии">
+{% endif %}

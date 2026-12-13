@@ -1,0 +1,80 @@
+[
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "name": "Утро",
+    "description": "96 страниц в точку",
+    "image": "",
+    "category": 1,
+    "price": "490.00",
+    "created_at": "2026-12-12T09:50:21.317Z",
+    "updated_at": "2026-12-12T09:50:21.317Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "name": "Вечер",
+    "description": "В клетку",
+    "image": "",
+    "category": 1,
+    "price": "520.00",
+    "created_at": "2026-12-12T09:50:21.425Z",
+    "updated_at": "2026-12-12T09:50:21.425Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 3,
+  "fields": {
+    "name": "Берег",
+    "description": "Для акварели",
+    "image": "",
+    "category": 2,
+    "price": "760.00",
+    "created_at": "2026-12-12T09:50:21.533Z",
+    "updated_at": "2026-12-12T09:50:21.533Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 4,
+  "fields": {
+    "name": "Лес",
+    "description": "Для пастели",
+    "image": "",
+    "category": 2,
+    "price": "630.00",
+    "created_at": "2026-12-12T09:50:21.640Z",
+    "updated_at": "2026-12-12T09:50:21.640Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 5,
+  "fields": {
+    "name": "Почта",
+    "description": "Листы и конверты",
+    "image": "",
+    "category": 3,
+    "price": "340.00",
+    "created_at": "2026-12-12T09:50:21.747Z",
+    "updated_at": "2026-12-12T09:50:21.747Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 6,
+  "fields": {
+    "name": "Письмо",
+    "description": "С открыткой",
+    "image": "",
+    "category": 3,
+    "price": "250.00",
+    "created_at": "2026-12-12T09:50:21.854Z",
+    "updated_at": "2026-12-12T09:50:21.854Z"
+  }
+}
+]
